@@ -28,6 +28,35 @@ pip install -r requirements.txt
 - Deployment is manual: production build, then copy `output/` to the host with FTP.
 - To check a change, build and open the sketch in a browser with the console visible. A successful Pelican build says nothing about whether the JavaScript works.
 
+## Releases and tags
+
+A release is an archive of the production build, plus a git tag with the same date.
+
+1. Commit everything, then make the production build.
+2. Archive `output/` as `releases/YYYY-MM-DD.7z`, with the files inside a `YYYY-MM-DD/` folder (PowerShell, from the project root):
+
+```powershell
+$date = Get-Date -Format 'yyyy-MM-dd'
+if (Test-Path "releases\$date.7z") { throw "releases\$date.7z already exists" }
+$stage = Join-Path ([IO.Path]::GetTempPath()) "p5js-release-$([guid]::NewGuid())"
+New-Item -ItemType Directory $stage | Out-Null
+Copy-Item output "$stage\$date" -Recurse
+$archive = "$PWD\releases\$date.7z"
+Push-Location $stage
+& "$env:ProgramFiles\7-Zip\7z.exe" a $archive $date
+Pop-Location
+Remove-Item $stage -Recurse -Force
+```
+
+3. Tag the commit that was built as `vYYYY-MM-DD` (lightweight tag) and push it with `main`:
+
+```powershell
+git tag "v$date"
+git push origin main "v$date"
+```
+
+`releases/` is in `.gitignore`: the archives stay local. The old tag `2025-03-14` has no `v`; use the `v` form.
+
 ## Layout
 
 - `content/sketches/<category>.md`: section page, front matter only (`template: section`, `section: <category>`); the list is generated
