@@ -1,0 +1,88 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this project is
+
+A collection of [p5.js](https://p5js.org/) sketches (physics, generative art, games, chaos math, ML demos) published as a static website at https://p5.megadix.it/ with [Pelican](https://getpelican.com/) and [Pico CSS](https://picocss.com/).
+
+There is no Node tooling, bundler, test suite or linter. JavaScript libraries are vendored and loaded with plain `<script>` tags.
+
+## Setup and commands
+
+Windows / PowerShell, with a virtualenv in `venv/`:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+| Task | Command |
+|------|---------|
+| Dev server with auto-rebuild (http://127.0.0.1:8000) | `pelican content -s pelicanconf.py -lr` |
+| Development build | `pelican content -s pelicanconf.py` |
+| Production build | `pelican content -s publishconf.py` |
+
+- `make` is not installed on the Windows dev machine. The `Makefile` targets wrap the commands above.
+- `tasks.py` is leftover Pelican quickstart boilerplate: `invoke` and `livereload` are not in `requirements.txt`, and its `publish` task refers to SSH settings that are not defined. Don't use it.
+- Deployment is manual: production build, then copy `output/` to the host with FTP.
+- To check a change, build and open the sketch in a browser with the console visible. A successful Pelican build says nothing about whether the JavaScript works.
+
+## Layout
+
+- `content/sketches/<category>.md`: category index page, a hand-written list of links
+- `content/sketches/<category>/<name>.{html,js}`: one sketch (plus `.frag` if it has its own shader)
+- `content/lib/`: vendored p5.js, ml5.js, shared `particle.js` and `shaders/`
+- `content/pages/404.html`, `content/root/` (favicons and manifest, copied to the site root), `content/images/`
+- `themes/megadix/`: Jinja2 templates and CSS
+- `output/`: generated, not committed
+- `pelicanconf.py`: base config. `publishconf.py`: production overrides (`SITEURL`, feeds, wipes `output/` first)
+
+Categories are `chaos`, `creative`, `games`, `ml`, `physics`.
+
+## Adding a sketch
+
+1. Create `content/sketches/<category>/<name>.html`. Pelican reads it as an article:
+
+```html
+<html>
+<head>
+  <title>My Sketch</title>
+  <meta name="date" content="2025-01-01 12:00">
+  <meta name="description" content="p5.js sketch: My Sketch">
+  <meta name="sketchsrc" content="main/content/sketches/<category>/<name>.js">
+</head>
+<body>
+<nav aria-label="breadcrumb">
+  <ul>
+    <li><a href="/sketches/<category>.html">&laquo; Category name</a></li>
+  </ul>
+</nav>
+<p>Description and controls.</p>
+<script src="{static}/lib/p5-1.8.0.min.js"></script>
+<script src="{static}/sketches/<category>/<name>.js"></script>
+</body>
+</html>
+```
+
+2. Create `<name>.js` in p5 **instance mode** (`let instance = new p5(p => { p.setup = ...; p.draw = ...; });`), as all existing sketches do. Canvas sizes are fixed constants (usually 800x600).
+3. Add a link to `content/sketches/<category>.md`.
+
+A new category also needs its `.md` index and a hard-coded link in `themes/megadix/templates/index.html`.
+
+`sketchsrc` becomes the "Source code" link on GitHub (`templates/article.html`).
+
+## Things that are easy to break
+
+- **p5 versions differ per sketch, on purpose.** Each sketch pins its own, so a new p5 release doesn't force updating the old ones. Don't upgrade or unify them unless asked. Most use 1.8.0; `city-flight` uses 1.6.0 (only works with that version, per the comment in its HTML); `brownian-motion` uses 1.9.4; `ml5js-posenet` uses 1.11.3. Changing a version means testing that sketch.
+- **`preload()` does not exist in p5 2.x.** It is used by `double-pendulum-chaos`, `mandelbrot-shader`, `particles`, `brownian-motion` and `ml5js-posenet`.
+- **Shader paths** such as `/lib/shaders/default.vert` are root-absolute, so the site must be served from a domain root and `file://` does not work. `particles`, `brownian-motion` and `ml5js-posenet` share `lib/shaders/Particles.frag`; `sketches/creative/Particles.frag` is an unused identical copy.
+- **`ml5js-posenet`** actually uses ml5 `handPose`, not PoseNet. It needs a webcam (HTTPS or localhost) and downloads its model at runtime.
+- **URLs** must keep the `.html` extension (`ARTICLE_URL` in `pelicanconf.py`): the live host returns 404 without it.
+
+## Known rough edges
+
+- `PATH_METADATA` in `pelicanconf.py` is not a raw string (`SyntaxWarning` on recent Python).
+- `404.html` template loads images from placekitten.com, an external service that may no longer work.
+- The `{% assets %}` blocks in `base.html` write to `output/theme/theme/css/` and leave `.webassets-cache` in `output/`.
+- A development build does not clean `output/`, so files from other branches can linger there.

@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 
 AUTHOR = 'Dimitri De Franciscis'
@@ -13,8 +14,10 @@ STATIC_PATHS = [
     'lib',
     'sketches'
 ]
+# Copy each file in content/root to the site root
 EXTRA_PATH_METADATA = {
-    'root': {'path': ''}
+    f'root/{name}': {'path': name}
+    for name in os.listdir(os.path.join(os.path.dirname(__file__), PATH, 'root'))
 }
 
 TIMEZONE = 'Europe/Rome'
@@ -23,7 +26,7 @@ DEFAULT_LANG = 'en'
 
 PATH_METADATA = '(?P<path_no_ext>.*)\..*'
 ARTICLE_SAVE_AS = PAGE_SAVE_AS = '{path_no_ext}.html'
-ARTICLE_URL = PAGE_URL = '{path_no_ext}'
+ARTICLE_URL = PAGE_URL = '{path_no_ext}.html'
 
 # Feed generation is usually not desired when developing
 FEED_ALL_ATOM = None

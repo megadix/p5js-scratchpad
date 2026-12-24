@@ -1,6 +1,6 @@
-pelican==4.8.0
-pelican-sitemap==1.1.0
-pelican-webassets==2.0.0
+pelican==4.12.0
+pelican-sitemap==1.2.2
+pelican-webassets==2.1.0
 cssmin==0.2.0
-Markdown==3.4.4
+Markdown==3.11.4
 jsx-lexer==2.0.1
