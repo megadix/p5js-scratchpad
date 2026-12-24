@@ -4,8 +4,6 @@ let instance = new p5(p => {
 
   p.disableFriendlyErrors = true;
 
-  let div;
-
   const NUM_STARS = 500;
   const MAX_TRAIL = 30;
   const MAX_DIST = 100;
@@ -134,10 +132,6 @@ let instance = new p5(p => {
     p.background(0);
     update();
     draw();
-  };
-
-  p.windowResized = function () {
-    p.resizeCanvas(div.clientWidth, div.clientHeight);
   };
 
   p.mouseMoved = () => {

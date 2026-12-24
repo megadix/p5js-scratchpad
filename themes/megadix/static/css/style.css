@@ -1,31 +1,173 @@
-header.container-fluid, main.container-fluid {
-    padding-top: 0;
+:root {
+    --topbar: 3.5rem;
+    --sidebar: 16rem;
+}
+body {
+    margin: 0;
+}
+
+/* Top bar */
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    height: var(--topbar);
+    padding: 0 .75rem;
+    border-bottom: 1px solid var(--pico-muted-border-color);
+}
+.topbar .brand {
+    flex: 1;
+    font-weight: bold;
+    text-decoration: none;
+}
+#menu-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+    padding: .5rem;
+    border: 0;
+    background: transparent;
+    color: var(--pico-color);
+}
+
+/* Menu: a drawer on small screens */
+#menu {
+    display: block;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    width: min(20rem, 85vw);
+    overflow-y: auto;
+    padding: 1rem;
+    background: var(--pico-background-color);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .2s, visibility .2s;
+}
+#menu details {
+    margin-bottom: 0;
     padding-bottom: 0;
 }
-
-#main-content {
+#menu summary {
+    padding: .5rem 0;
+    font-weight: 600;
+}
+#menu details[open] > summary:not([role]) {
     margin-bottom: 0;
+    color: var(--pico-color);
+}
+/* Pico lays out lists inside <nav> in a row */
+#menu ul {
+    display: block;
+    padding: 0;
+    margin: 0;
+}
+#menu li {
+    display: block;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#menu li a {
+    display: block;
+    margin: 0;
+    padding: .6rem .75rem;
+    border-radius: var(--pico-border-radius);
+    text-decoration: none;
+}
+#menu a[aria-current="page"] {
+    background: var(--pico-primary-focus);
+    font-weight: 600;
+}
+.menu-open #menu {
+    transform: none;
+    visibility: visible;
+}
+.menu-open #backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgb(8 9 10 / .6);
 }
 
-#main-content header hgroup {
-    margin-bottom: 0;
+/* Content */
+#content {
+    min-width: 0;
+    padding: 0 .75rem 2rem;
 }
-#main-content nav[aria-label="breadcrumb"] ul li {
-    font-size: calc(var(--font-size) * 0.8);
+#content h1 {
+    margin: 0 0 .75rem;
+    font-size: 1.5rem;
+}
+.breadcrumbs {
+    font-size: .875rem;
+}
+.breadcrumbs ul {
+    flex-wrap: wrap;
+}
+.sketch-list {
+    padding: 0;
+}
+.sketch-list li {
+    list-style: none;
+    border-bottom: 1px solid var(--pico-muted-border-color);
+}
+.sketch-list a {
+    display: flex;
+    flex-direction: column;
+    padding: .75rem 0;
+    text-decoration: none;
+}
+.sketch-list small {
+    color: var(--pico-muted-color);
 }
 
-    /*
-     * Footer
-     */
-body > footer {
-    padding-top: var(--spacing);
-    padding-bottom: var(--spacing);
-    margin-top: 0;
-    margin-bottom: 0;
-    text-align: center;
-    font-size: var(--font-size-xsmall);
-    color: var(--muted-color);
+/* Sketch: full width, keeping the canvas aspect ratio */
+#stage {
+    touch-action: none;
+    user-select: none;
 }
-body > footer > address {
-    margin-bottom: 0;
+/* Fill the width, unless that would make the sketch taller than the window.
+   site.js sets --ratio (canvas width / height) and --chrome (space used around it) */
+#stage canvas {
+    display: block;
+    margin-inline: auto;
+    width: min(100%, max(16rem, 100dvh - var(--chrome, 0px)) * var(--ratio, 1.5)) !important;
+    height: auto !important;
+}
+.toolbar {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    padding-top: .75rem;
+}
+.toolbar button {
+    flex: 1;
+    max-width: 10rem;
+    margin: 0;
+}
+
+/* Desktop: the menu becomes a sidebar */
+@media (min-width: 1024px) {
+    .layout {
+        display: grid;
+        grid-template-columns: var(--sidebar) minmax(0, 1fr);
+    }
+    #menu {
+        position: sticky;
+        width: auto;
+        height: 100vh;
+        border-right: 1px solid var(--pico-muted-border-color);
+        transform: none;
+        visibility: visible;
+        transition: none;
+    }
+    #menu-toggle, #backdrop {
+        display: none;
+    }
+    #content {
+        padding: 0 1.5rem 2rem;
+    }
 }

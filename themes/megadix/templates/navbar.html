@@ -1,11 +1,7 @@
-<nav>
-  <ul>
-    <li><strong><a href="{{ SITEURL }}/" {% if page is not defined and article is not defined %} aria-current="page" {% endif %}>P5.js Scratchpad</a></strong></li>
-  </ul>
-  <ul>
-    {% for p in pages %}
-    <li><a href="{{ SITEURL }}/{{ p.url }}" {% if p == page %} aria-current="page" {% endif %}>{{ p.title }}</a></li>
-    {% endfor %}
-    <li><a href="https://github.com/megadix/p5js-scratchpad" target="_blank">GitHub</a></li>
-  </ul>
-</nav>
+<header class="topbar">
+  <button type="button" id="menu-toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false">
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="{{ SITEURL }}/">P5.js Scratchpad</a>
+  <a href="https://github.com/megadix/p5js-scratchpad" target="_blank">GitHub</a>
+</header>

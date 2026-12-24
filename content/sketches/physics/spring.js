@@ -1,7 +1,7 @@
 let instance = new p5(p => {
-  const SCREEN_W = 600;
-  const SCREEN_H = 400;
-  const SHAPE_SIZE = 20;
+  const [SCREEN_W, SCREEN_H] = sketchSize([600, 400], [400, 500]);
+  // bigger on the narrow canvas, so that a finger can grab it
+  const SHAPE_SIZE = SCREEN_W < 600 ? 40 : 20;
   const SHAPE_SIZE_2 = SHAPE_SIZE / 2;
 
   const GRAVIT_ACCEL = 9.81;

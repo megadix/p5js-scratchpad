@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set current_section = article.section %}
+
+{% block title %}{{ SITENAME }} - {{ article.title|striptags }}{% endblock %}
+
+{% block content %}
+{% for slug, label in SECTIONS if slug == article.section %}
+<h1>{{ label }}</h1>
+{% endfor %}
+<ul class="sketch-list">
+  {% for sketch in articles|selectattr('category.name', 'equalto', article.section)|sort(attribute='title') %}
+  <li>
+    <a href="{{ SITEURL }}/{{ sketch.url }}">
+      <strong>{{ sketch.title }}</strong>
+      {% if sketch.description %}<small>{{ sketch.description }}</small>{% endif %}
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

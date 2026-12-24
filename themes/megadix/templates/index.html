@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% set show_header = True %}
+{% block breadcrumbs %}{% endblock %}
+
 {% block content %}
 
 {% block content_title %}
@@ -9,11 +11,9 @@
   <p>Please don't take these examples too seriously, as I am by no means a P5.js expert!</p>
   <p>Sketches are divided by category:</p>
   <ul>
-    <li><a href="/sketches/chaos.html">Caos</a></li>
-    <li><a href="/sketches/creative.html">Creative</a></li>
-    <li><a href="/sketches/games.html">Games</a></li>
-    <li><a href="/sketches/physics.html">Physics</a></li>
-    <li><a href="/sketches/ml.html">Machine Learning</a></li>
+    {% for slug, label in SECTIONS %}
+    <li><a href="{{ SITEURL }}/sketches/{{ slug }}.html">{{ label }}</a></li>
+    {% endfor %}
   </ul>
 </section>
 {% endblock %}

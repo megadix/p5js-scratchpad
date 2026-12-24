@@ -21,16 +21,16 @@
   {% include 'feedlinks.html' %}
   {% endblock head %}
 </head>
-<body id="index">
-<header class="container-fluid">
-  {% include 'navbar.html' %}
-</header>
-<main class="container-fluid">
-  <div class="grid">
-    <section id="main-content">
-      {% block content %}{% endblock content %}
-    </section>
-  </div>
-</main>
+<body>
+{% include 'navbar.html' %}
+<div class="layout">
+  {% include 'menu.html' %}
+  <div id="backdrop"></div>
+  <main id="content">
+    {% block breadcrumbs %}{% include 'breadcrumbs.html' %}{% endblock breadcrumbs %}
+    {% block content %}{% endblock content %}
+  </main>
+</div>
+<script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/site.js"></script>
 </body>
 </html>

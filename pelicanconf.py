@@ -51,4 +51,12 @@ DEFAULT_PAGINATION = False
 #RELATIVE_URLS = True
 
 # Custom variables
+# Menu sections: folder under content/sketches, label
+SECTIONS = (
+    ('chaos', 'Chaos'),
+    ('creative', 'Creative'),
+    ('games', 'Games'),
+    ('physics', 'Physics'),
+    ('ml', 'Machine Learning'),
+)
 CURRDATE = datetime.now().timestamp() * 1000

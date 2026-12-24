@@ -1,34 +1,44 @@
 {% extends "base.html" %}
-{% set date_diff_years = (CURRDATE - article.date.timestamp() * 1000) / (1000 * 60 * 60 * 24 * 365) %}
+{% set current_section = article.category.name %}
 {% block html_lang %}{{ article.lang }}{% endblock %}
 
-{% block title %}{{ SITENAME }} - {{ article.title|striptags  }}{% endblock %}
+{% block title %}{{ SITENAME }} - {{ article.title|striptags }}{% endblock %}
 
 {% block head %}
 {{ super() }}
-
 {% if article.description %}
 <meta name="description" content="{{article.description}}" />
 {% endif %}
-
 {% for tag in article.tags %}
 <meta name="tags" content="{{tag}}" />
 {% endfor %}
-
 {% endblock %}
 
 {% block content %}
-<header>
-  <hgroup>
-    <h2>{{ article.title }}</h2>
-    {% if article.sketchsrc %}
-    <small>
-      <a href="https://github.com/megadix/p5js-scratchpad/blob/{{ article.sketchsrc }}" title="View sketch source code">&raquo; Source code</a>
-    </small>
+<h1>{{ article.title }}</h1>
+<div id="stage"></div>
+<script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/sketch-size.js"></script>
+<div class="toolbar">
+  {% if article.pause != 'false' %}
+  <button type="button" id="pause" class="secondary" disabled>Pause</button>
+  {% endif %}
+  <button type="button" id="reset" class="secondary">Reset</button>
+  <button type="button" id="info-open" aria-haspopup="dialog">Info</button>
+</div>
+<dialog id="info" aria-labelledby="info-title">
+  <article>
+    <header>
+      <button type="button" aria-label="Close" rel="prev" data-close></button>
+      <h2 id="info-title">{{ article.title }}</h2>
+    </header>
+    {% if article.description and '<p' not in article.content %}
+    <p>{{ article.description }}</p>
     {% endif %}
-  </hgroup>
-</header>
-<div class="article-body">
-  {{ article.content }}
-</div><!-- /.entry-content -->
+    {# The sketch's <script> tags are part of the content; p5 runs them here and site.js moves the canvas to #stage #}
+    {{ article.content }}
+    {% if article.sketchsrc %}
+    <p><a href="https://github.com/megadix/p5js-scratchpad/blob/{{ article.sketchsrc }}" target="_blank">View source code</a></p>
+    {% endif %}
+  </article>
+</dialog>
 {% endblock %}

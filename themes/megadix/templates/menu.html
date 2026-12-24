@@ -1,0 +1,13 @@
+<nav id="menu" aria-label="Sketches">
+  {% for slug, label in SECTIONS %}
+  <details {% if slug == current_section %}open{% endif %}>
+    <summary>{{ label }}</summary>
+    <ul>
+      <li><a href="{{ SITEURL }}/sketches/{{ slug }}.html" {% if article is defined and article.section == slug %}aria-current="page"{% endif %}>Overview</a></li>
+      {% for sketch in articles|selectattr('category.name', 'equalto', slug)|sort(attribute='title') %}
+      <li><a href="{{ SITEURL }}/{{ sketch.url }}" {% if article is defined and article.url == sketch.url %}aria-current="page"{% endif %}>{{ sketch.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endfor %}
+</nav>

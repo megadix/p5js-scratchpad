@@ -1,0 +1,15 @@
+<nav class="breadcrumbs" aria-label="breadcrumb">
+  <ul>
+    <li><a href="{{ SITEURL }}/">Home</a></li>
+    {% for slug, label in SECTIONS if slug == current_section %}
+      {% if article is defined and article.section %}
+      <li aria-current="page">{{ label }}</li>
+      {% else %}
+      <li><a href="{{ SITEURL }}/sketches/{{ slug }}.html">{{ label }}</a></li>
+      <li aria-current="page">{{ article.title }}</li>
+      {% endif %}
+    {% else %}
+      <li aria-current="page">{% if page is defined %}{{ page.title }}{% elif article is defined %}{{ article.title }}{% else %}Index{% endif %}</li>
+    {% endfor %}
+  </ul>
+</nav>

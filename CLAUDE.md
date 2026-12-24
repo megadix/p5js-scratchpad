@@ -30,7 +30,7 @@ pip install -r requirements.txt
 
 ## Layout
 
-- `content/sketches/<category>.md`: category index page, a hand-written list of links
+- `content/sketches/<category>.md`: section page, front matter only (`template: section`, `section: <category>`); the list is generated
 - `content/sketches/<category>/<name>.{html,js}`: one sketch (plus `.frag` if it has its own shader)
 - `content/lib/`: vendored p5.js, ml5.js, shared `particle.js` and `shaders/`
 - `content/pages/404.html`, `content/root/` (favicons and manifest, copied to the site root), `content/images/`
@@ -38,7 +38,7 @@ pip install -r requirements.txt
 - `output/`: generated, not committed
 - `pelicanconf.py`: base config. `publishconf.py`: production overrides (`SITEURL`, feeds, wipes `output/` first)
 
-Categories are `chaos`, `creative`, `games`, `ml`, `physics`.
+Categories are `chaos`, `creative`, `games`, `ml`, `physics`. Their menu order and labels are `SECTIONS` in `pelicanconf.py`.
 
 ## Adding a sketch
 
@@ -53,11 +53,6 @@ Categories are `chaos`, `creative`, `games`, `ml`, `physics`.
   <meta name="sketchsrc" content="main/content/sketches/<category>/<name>.js">
 </head>
 <body>
-<nav aria-label="breadcrumb">
-  <ul>
-    <li><a href="/sketches/<category>.html">&laquo; Category name</a></li>
-  </ul>
-</nav>
 <p>Description and controls.</p>
 <script src="{static}/lib/p5-1.8.0.min.js"></script>
 <script src="{static}/sketches/<category>/<name>.js"></script>
@@ -66,11 +61,19 @@ Categories are `chaos`, `creative`, `games`, `ml`, `physics`.
 ```
 
 2. Create `<name>.js` in p5 **instance mode** (`let instance = new p5(p => { p.setup = ...; p.draw = ...; });`), as all existing sketches do. Canvas sizes are fixed constants (usually 800x600).
-3. Add a link to `content/sketches/<category>.md`.
+The menu, section page and breadcrumbs pick it up automatically. Add `<meta name="pause" content="false">` to hide the Pause button on a sketch that draws once and stops.
 
-A new category also needs its `.md` index and a hard-coded link in `themes/megadix/templates/index.html`.
+A new category also needs its `.md` section page and an entry in `SECTIONS`.
 
 `sketchsrc` becomes the "Source code" link on GitHub (`templates/article.html`).
+
+## Sketch pages
+
+`templates/article.html` puts the HTML body (description and `<script>` tags) inside the Info dialog. `static/js/site.js` then moves the canvas into `#stage`, where CSS stretches it to the full width, keeping its aspect ratio. It also pauses the sketch while the dialog is open.
+
+A sketch fills the width, limited by the window height. For a different shape on narrow screens, use `const [SCREEN_W, SCREEN_H] = sketchSize([600, 400], [400, 500]);` (`static/js/sketch-size.js`, see `spring.js`) and base positions on those constants.
+
+This relies on every sketch declaring a global `let instance = new p5(...)` and using a single canvas. `site.js` also uses p5 internals (`_setupDone`, `_lastFrameTime`), so check it when adding a new p5 major version.
 
 ## Things that are easy to break
 
