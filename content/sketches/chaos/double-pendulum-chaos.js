@@ -20,7 +20,8 @@ let instance = new p5(p => {
     const numIter = p.map(p.mouseX, 0, p.width, 1, maxIter, true);
     const dt = p.map(p.mouseY, 0, p.height, maxDt, minDt, true);
 
-    shader.setUniform("resolution", [p.width, p.height]);
+    // shaders work in physical pixels (gl_FragCoord), not in canvas units
+    shader.setUniform("resolution", [p.width * p.pixelDensity(), p.height * p.pixelDensity()]);
     shader.setUniform("num_iter", numIter);
     shader.setUniform("dt", dt);
     shader.setUniform("l1", 1);

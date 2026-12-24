@@ -84,7 +84,8 @@ let instance = new p5(p => {
 
     p.background(50);
 
-    theShader.setUniform('resolution', [p.width, p.height]);
+    // shaders work in physical pixels (gl_FragCoord), not in canvas units
+    theShader.setUniform('resolution', [p.width * p.pixelDensity(), p.height * p.pixelDensity()]);
     theShader.setUniform('partCount', numParticles);
     theShader.setUniform('particles', particlesCoords, 2);
     theShader.setUniform('partColors', particlesColors, 3);

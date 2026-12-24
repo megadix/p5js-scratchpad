@@ -51,7 +51,8 @@ let instance = new p5(p => {
 
   function _drawMandelbrot() {
     p.shader(mandelbrotShader);
-    mandelbrotShader.setUniform("u_resolution", [p.width, p.height]);
+    // shaders work in physical pixels (gl_FragCoord), not in canvas units
+    mandelbrotShader.setUniform("u_resolution", [p.width * p.pixelDensity(), p.height * p.pixelDensity()]);
     mandelbrotShader.setUniform("u_min", [X_MIN, Y_MIN]);
     mandelbrotShader.setUniform("u_max", [X_MAX, Y_MAX]);
     mandelbrotShader.setUniform("u_max_iterations", maxIter);

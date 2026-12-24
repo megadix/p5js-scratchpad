@@ -79,6 +79,7 @@ This relies on every sketch declaring a global `let instance = new p5(...)` and 
 
 - **p5 versions differ per sketch, on purpose.** Each sketch pins its own, so a new p5 release doesn't force updating the old ones. Don't upgrade or unify them unless asked. Most use 1.8.0; `city-flight` uses 1.6.0 (only works with that version, per the comment in its HTML); `brownian-motion` uses 1.9.4; `ml5js-posenet` uses 1.11.3. Changing a version means testing that sketch.
 - **`preload()` does not exist in p5 2.x.** It is used by `double-pendulum-chaos`, `mandelbrot-shader`, `particles`, `brownian-motion` and `ml5js-posenet`.
+- **Shader resolution**: `gl_FragCoord` counts physical pixels, so pass `[p.width * p.pixelDensity(), p.height * p.pixelDensity()]` to the shader. With `[p.width, p.height]` the image fills only part of the canvas on high-density screens.
 - **Shader paths** such as `/lib/shaders/default.vert` are root-absolute, so the site must be served from a domain root and `file://` does not work. `particles`, `brownian-motion` and `ml5js-posenet` share `lib/shaders/Particles.frag`; `sketches/creative/Particles.frag` is an unused identical copy.
 - **`ml5js-posenet`** actually uses ml5 `handPose`, not PoseNet. It needs a webcam (HTTPS or localhost) and downloads its model at runtime.
 - **URLs** must keep the `.html` extension (`ARTICLE_URL` in `pelicanconf.py`): the live host returns 404 without it.
