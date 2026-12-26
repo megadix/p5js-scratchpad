@@ -30,30 +30,11 @@ pip install -r requirements.txt
 
 ## Releases and tags
 
-A release is an archive of the production build, plus a git tag with the same date.
+A release is an archive of the production build in `releases/YYYY-MM-DD.7z`, plus a lightweight git tag `vYYYY-MM-DD`. Use the `release` skill (`.claude/skills/release/`), which builds, archives and tags from a clean `main`.
 
-1. Commit everything, then make the production build.
-2. Archive `output/` as `releases/YYYY-MM-DD.7z`, with the files inside a `YYYY-MM-DD/` folder (PowerShell, from the project root):
+**Rule: the user does the push and the "dangerous" parts.** Claude never pushes (branches or tags) and never uploads to the host, and leaves to the user anything else that is hard to undo, such as deleting or moving a tag or overwriting an archive.
 
-```powershell
-$date = Get-Date -Format 'yyyy-MM-dd'
-if (Test-Path "releases\$date.7z") { throw "releases\$date.7z already exists" }
-$stage = Join-Path ([IO.Path]::GetTempPath()) "p5js-release-$([guid]::NewGuid())"
-New-Item -ItemType Directory $stage | Out-Null
-Copy-Item output "$stage\$date" -Recurse
-$archive = "$PWD\releases\$date.7z"
-Push-Location $stage
-& "$env:ProgramFiles\7-Zip\7z.exe" a $archive $date
-Pop-Location
-Remove-Item $stage -Recurse -Force
-```
-
-3. Tag the commit that was built as `vYYYY-MM-DD` (lightweight tag) and push it with `main`:
-
-```powershell
-git tag "v$date"
-git push origin main "v$date"
-```
+The user then publishes with `git push origin main vYYYY-MM-DD` and copies `output/` to the host with FTP.
 
 `releases/` is in `.gitignore`: the archives stay local. The old tag `2025-03-14` has no `v`; use the `v` form.
 
