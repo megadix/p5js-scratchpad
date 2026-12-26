@@ -16,14 +16,24 @@
 
 {% block content %}
 <h1>{{ article.title }}</h1>
-<div id="stage"></div>
-<script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/sketch-size.js"></script>
-<div class="toolbar">
-  {% if article.pause != 'false' %}
-  <button type="button" id="pause" class="secondary" disabled>Pause</button>
+{# Optional <meta name="custom-controls" content="...">: id of the element holding the sketch's HTML controls #}
+{% set custom_controls = article['custom-controls'] %}
+<div class="sketch{% if custom_controls %} with-controls{% endif %}">
+  <div>
+    <div id="stage"></div>
+    <script src="{{ SITEURL }}/{{ THEME_STATIC_DIR }}/js/sketch-size.js"></script>
+    <div class="toolbar">
+      {% if article.pause != 'false' %}
+      <button type="button" id="pause" class="secondary" disabled>Pause</button>
+      {% endif %}
+      <button type="button" id="reset" class="secondary">Reset</button>
+      <button type="button" id="info-open" aria-haspopup="dialog">Info</button>
+    </div>
+  </div>
+  {% if custom_controls %}
+  {# site.js moves the element here #}
+  <aside id="sketch-controls" data-controls="{{ custom_controls }}"></aside>
   {% endif %}
-  <button type="button" id="reset" class="secondary">Reset</button>
-  <button type="button" id="info-open" aria-haspopup="dialog">Info</button>
 </div>
 <dialog id="info" aria-labelledby="info-title">
   <article>

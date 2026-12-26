@@ -1,0 +1,47 @@
+<html>
+<head>
+  <title>Electromagnetic Waves</title>
+  <meta name="date" content="2026-12-26 12:00">
+  <meta name="description" content="p5.js sketch: Electromagnetic Waves">
+  <meta name="sketchsrc" content="main/content/sketches/physics/electromagnetic-waves.js">
+  <meta name="custom-controls" content="controls">
+</head>
+<body>
+<div id="controls">
+  <label for="mode">Mode</label>
+  <select id="mode">
+    <option value="manual" selected>Manual</option>
+    <option value="start-stop">Start and stop</option>
+    <option value="oscillator">Linear oscillator</option>
+  </select>
+  <label for="c">Speed of light</label>
+  <input type="range" id="c" min="50" max="500" step="10" value="200">
+  <label for="lines">Number of field lines</label>
+  <input type="range" id="lines" min="8" max="24" step="2" value="12">
+  <label><input type="checkbox" id="show-original"> Show original lines</label>
+  <label><input type="checkbox" id="show-corrected" checked> Show corrected lines</label>
+</div>
+<h3>Electromagnetic Waves</h3>
+<p>This sketch shows how electromagnetic (EM) waves are essentially distortions of the electromagnetic field.</p>
+<h4>Aberration correction</h4>
+<p>The "original lines" leave the particle evenly spaced as seen on screen. The "corrected lines" are evenly spaced
+  as seen by the particle itself, and are then turned into our point of view with the formula for relativistic
+  aberration. At constant velocity this gives the field of a particle at rest, squeezed along the direction of motion
+  (Lorentz contraction): the lines are symmetric front to back, and denser at the sides. The two sets coincide when the
+  particle is at rest, and differ more the closer its speed is to that of light.</p>
+<p>Further reading:</p>
+<ul>
+  <li><a href="https://www.feynmanlectures.caltech.edu/I_34.html" target="_blank">Feynman Lectures, Vol. I, ch. 34</a>:
+    relativistic effects in radiation, including aberration (section 34-8)</li>
+  <li><a href="https://www.feynmanlectures.caltech.edu/II_26.html" target="_blank">Feynman Lectures, Vol. II, ch. 26</a>:
+    the field of a charge moving at constant velocity</li>
+  <li><a href="https://en.wikipedia.org/wiki/Relativistic_aberration" target="_blank">Wikipedia: Relativistic
+    aberration</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Li%C3%A9nard%E2%80%93Wiechert_potential" target="_blank">Wikipedia:
+    Liénard–Wiechert potential</a>: the exact field of a moving charge</li>
+  <li>E. M. Purcell, <i>Electricity and Magnetism</i>, on the fields of moving charges</li>
+</ul>
+<script src="{static}/lib/p5-1.8.0.min.js"></script>
+<script src="{static}/sketches/physics/electromagnetic-waves.js"></script>
+</body>
+</html>

@@ -20,6 +20,14 @@
   });
   matchMedia('(min-width: 1024px)').addEventListener('change', () => setMenu(false));
 
+  // Custom controls are written in the sketch's HTML, which ends up in the Info dialog: move them out
+  const panel = document.getElementById('sketch-controls');
+  if (panel) {
+    const controls = document.getElementById(panel.dataset.controls);
+    if (controls) panel.appendChild(controls);
+    else console.warn(`custom-controls: no element with id "${panel.dataset.controls}"`);
+  }
+
   // Sketch pages only. Every sketch declares `let instance = new p5(...)`
   const stage = document.getElementById('stage');
   if (!stage || typeof instance === 'undefined') return;

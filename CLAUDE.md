@@ -100,6 +100,8 @@ A new category also needs its `.md` section page and an entry in `SECTIONS`.
 
 `templates/article.html` puts the HTML body (description and `<script>` tags) inside the Info dialog. `static/js/site.js` then moves the canvas into `#stage`, where CSS stretches it to the full width, keeping its aspect ratio. It also pauses the sketch while the dialog is open.
 
+HTML controls are optional. Wrap them in one element in the body and name its `id` in `<meta name="custom-controls" content="controls">`: `site.js` moves that element out of the Info dialog, beside the canvas on screens at least 1200px wide and below the toolbar on narrower ones.
+
 A sketch fills the width, limited by the window height. For a different shape on narrow screens, use `const [SCREEN_W, SCREEN_H] = sketchSize([600, 400], [400, 500]);` (`static/js/sketch-size.js`, see `spring.js`) and base positions on those constants.
 
 This relies on every sketch declaring a global `let instance = new p5(...)` and using a single canvas. `site.js` also uses p5 internals (`_setupDone`, `_lastFrameTime`), so check it when adding a new p5 major version.

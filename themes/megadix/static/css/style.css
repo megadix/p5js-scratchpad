@@ -149,6 +149,23 @@ body {
     margin: 0;
 }
 
+/* Custom controls: below the sketch, or beside it on wide screens */
+#sketch-controls {
+    padding-top: 1rem;
+}
+/* Wide enough for the sidebar, a sketch of at least 600px and the controls */
+@media (min-width: 1200px) {
+    .sketch.with-controls {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+        gap: 1.5rem;
+    }
+    #sketch-controls {
+        padding-top: 0;
+    }
+}
+
 /* Desktop: the menu becomes a sidebar */
 @media (min-width: 1024px) {
     .layout {
